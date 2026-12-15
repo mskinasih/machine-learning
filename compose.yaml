@@ -1,0 +1,40 @@
+services:
+  app:
+    build:
+      context: .
+      target: production
+    environment:
+      - DISPLAY
+      - PULSE_SERVER=unix:/run/pulse/native
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${XDG_RUNTIME_DIR}/pulse/native:/run/pulse/native
+      - models:/app/models
+    devices:
+      - /dev/video0:/dev/video0
+    group_add:
+      - "${VIDEO_GID:-983}"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /home/app/.cache:uid=1000,gid=1000
+
+  web:
+    build:
+      context: ./web
+    ports:
+      - "127.0.0.1:8080:8080"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+
+volumes:
+  models:

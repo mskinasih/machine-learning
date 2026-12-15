@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teachable Machine Web</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="stage">
+    <div id="view">
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="sticker" hidden></div>
+    </div>
+    <button id="camera-btn">NYALAKAN KAMERA</button>
+    <p id="status">Kamera belum aktif. Semua data tetap di browser dan hilang saat halaman dimuat ulang.</p>
+  </section>
+  <section id="panel">
+    <nav id="tabs">
+      <button data-tab="object" class="active">Benda</button>
+      <button data-tab="gesture">Gestur</button>
+      <button data-tab="face">Wajah</button>
+    </nav>
+
+    <div class="tab" id="tab-object">
+      <p class="muted">Tambahkan kelas benda sebanyak yang diperlukan (minimal dua). Saat merekam, gerakkan objek perlahan di area kotak tengah.</p>
+      <div class="counts" id="object-counts">Belum ada sampel benda.</div>
+      <div class="rows" id="object-rows"></div>
+      <button class="add" data-add="object">+ TAMBAH KELAS BENDA</button>
+      <progress id="object-progress" max="100" value="0"></progress>
+      <button class="primary" data-train="object">LATIH MODEL BENDA</button>
+      <div class="result" id="object-result">Prediksi benda akan tampil di sini.</div>
+      <button data-clear="object">Hapus semua sampel dan model benda</button>
+    </div>
+
+    <div class="tab" id="tab-gesture" hidden>
+      <p class="muted">Tambahkan kelas gestur sebanyak yang diperlukan (minimal dua). Gunakan satu tangan dan pastikan terlihat utuh.</p>
+      <div class="counts" id="gesture-counts">Belum ada sampel gestur.</div>
+      <div class="rows" id="gesture-rows"></div>
+      <button class="add" data-add="gesture">+ TAMBAH KELAS GESTUR</button>
+      <progress id="gesture-progress" max="100" value="0"></progress>
+      <button class="primary" data-train="gesture">LATIH MODEL GESTUR</button>
+      <div class="result" id="gesture-result">Prediksi gestur akan tampil di sini.</div>
+      <label><input type="checkbox" id="feedback" checked> Aktifkan stiker reaksi saat gestur berubah</label>
+      <button data-clear="gesture">Hapus semua sampel dan model gestur</button>
+    </div>
+
+    <div class="tab" id="tab-face" hidden>
+      <p class="muted">Latih empat ekspresi: senang, sedih, terkejut, dan netral. Model belajar dari skor blendshape wajah yang terlihat kamera.</p>
+      <div class="rows" id="face-rows"></div>
+      <div class="counts" id="face-counts">Belum ada sampel ekspresi wajah.</div>
+      <progress id="face-progress" max="100" value="0"></progress>
+      <button class="primary" data-train="face">LATIH MODEL EKSPRESI WAJAH</button>
+      <div class="result" id="face-result">Prediksi ekspresi akan tampil di sini.</div>
+      <button data-clear="face">Hapus sampel dan model wajah</button>
+      <p class="muted">Catatan: aplikasi memperkirakan ekspresi visual, bukan memastikan perasaan seseorang.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
